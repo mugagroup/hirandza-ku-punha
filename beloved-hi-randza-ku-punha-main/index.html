@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140204" />
+  <title>Beloved — Hi randza ku punha | Lançamento Oficial</title>
+  <meta name="description" content="Ouça e baixe gratuitamente o novo single Hi randza ku punha de Beloved." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen Artist Background -->
+  <div class="backdrop" aria-hidden="true">
+    <img
+      src="assets/artist-bg.jpg"
+      alt="Fotografia do artista"
+      class="backdrop__image"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="backdrop__crimson-glow"></div>
+    <div class="backdrop__vignette"></div>
+  </div>
+
+  <!-- Main Mobile-First Viewport -->
+  <main class="stage">
+    <div class="stage__spacer" aria-hidden="true"></div>
+
+    <!-- Centerpiece: Floating Glassmorphism Music Player -->
+    <section class="player-wrapper" aria-label="Player de música">
+      <article class="glass-player" id="musicPlayer">
+        <div class="glass-player__top">
+          <div class="artwork-wrap">
+            <img
+              src="assets/artist-bg.jpg"
+              alt="Capa do single Hi randza ku punha de Beloved"
+              class="artwork-wrap__img"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="artwork-wrap__ring" aria-hidden="true"></span>
+          </div>
+
+          <div class="track-meta">
+            <p class="track-meta__artist" id="artistName">Beloved</p>
+            <h1 class="track-meta__title" id="songTitle">Hi randza ku punha</h1>
+            <p class="track-meta__desc" id="songDescription">
+              Novo single oficial de Beloved. Ouça a prévia completa e baixe o áudio original em MP3.
+            </p>
+          </div>
+        </div>
+
+        <!-- Audio Progress Bar -->
+        <div class="progress-area">
+          <div class="progress-bar" id="progressBar" role="slider" aria-label="Progresso da música" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="progress-bar__track">
+              <div class="progress-bar__fill" id="progressFill"></div>
+              <div class="progress-bar__thumb" id="progressThumb"></div>
+            </div>
+          </div>
+          <div class="progress-times">
+            <span id="currentTime">0:00</span>
+            <span id="totalTime">--:--</span>
+          </div>
+        </div>
+
+        <!-- Player Controls Row (inspired by reference card) -->
+        <div class="player-controls">
+          <div class="player-controls__left">
+            <button type="button" class="icon-btn" id="restartBtn" aria-label="Reiniciar faixa" title="Reiniciar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                <line x1="5" y1="19" x2="5" y2="5"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn icon-btn--play" id="playPauseBtn" aria-label="Reproduzir música" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="7 4 20 12 7 20 7 4"></polygon>
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="forwardBtn" aria-label="Avançar 5 segundos" title="Avançar 5s">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="muteBtn" aria-label="Silenciar áudio" aria-pressed="false" title="Áudio">
+              <svg class="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="status-pill" id="statusPill" aria-live="polite">
+            <span class="eq-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+            <span class="status-pill__text">Single 2026</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Download Section -->
+      <div class="download-section">
+        <a
+          href="assets/Beloved%20-%20Hi%20randza%20ku%20punha.mp3"
+          download="Beloved - Hi randza ku punha.mp3"
+          class="download-btn"
+          id="downloadBtn"
+        >
+          <span class="download-btn__shine" aria-hidden="true"></span>
+          <svg class="download-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>BAIXAR MÚSICA</span>
+        </a>
+        <p class="download-meta">Download gratuito • MP3</p>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <nav class="social-links" aria-label="Redes sociais do artista">
+        <a href="#instagram" class="social-link" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="#spotify" class="social-link" aria-label="Spotify" title="Spotify">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14.5c2.5-1 5.5-1 8 .5"></path>
+            <path d="M7 11.5c3.5-1.2 7-1 10 .8"></path>
+            <path d="M6.5 8.5c4-1.2 8.5-1 12 1"></path>
+          </svg>
+        </a>
+        <a href="#youtube" class="social-link" aria-label="YouTube" title="YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+          </svg>
+        </a>
+        <a href="#tiktok" class="social-link" aria-label="TikTok" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+          </svg>
+        </a>
+      </nav>
+      <p class="copyright">© 2026 Beloved. Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <audio id="audioElement" preload="metadata" src="assets/Beloved%20-%20Hi%20randza%20ku%20punha.mp3"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

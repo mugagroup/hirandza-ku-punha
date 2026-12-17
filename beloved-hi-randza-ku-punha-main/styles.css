@@ -1,0 +1,616 @@
+:root {
+  --bg-obsidian: #070203;
+  --crimson-950: #2b0408;
+  --crimson-800: #7f1d1d;
+  --crimson-600: #dc2626;
+  --crimson-500: #ef4444;
+  --rose-500: #f43f5e;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.74);
+  --text-muted: rgba(255, 255, 255, 0.52);
+  --glass-bg: linear-gradient(155deg, rgba(42, 12, 15, 0.52) 0%, rgba(14, 4, 6, 0.72) 100%);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Syne', 'Inter', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   1. FULL-SCREEN ARTIST BACKDROP
+   ========================================= */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #4a070d 0%, #090203 100%);
+}
+
+.backdrop__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  transform: scale(1.015);
+  transition: transform 8s ease-out;
+  filter: contrast(1.04) saturate(1.06);
+}
+
+.backdrop__crimson-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 85% 55% at 50% 58%, rgba(185, 28, 28, 0.34) 0%, transparent 70%),
+    radial-gradient(circle at 50% 20%, rgba(220, 38, 38, 0.12) 0%, transparent 55%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.backdrop__vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(7, 2, 3, 0.24) 0%,
+      rgba(7, 2, 3, 0.04) 26%,
+      rgba(12, 3, 5, 0.36) 58%,
+      rgba(7, 2, 3, 0.88) 100%
+    );
+  pointer-events: none;
+}
+
+/* =========================================
+   2. MOBILE-FIRST VERTICAL STAGE
+   ========================================= */
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    18px
+    max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Keeps the artist's face & sunglasses unobstructed at the top */
+.stage__spacer {
+  flex: 1 1 28%;
+  min-height: 120px;
+}
+
+.player-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================
+   3. FLOATING GLASSMORPHISM MUSIC PLAYER
+   ========================================= */
+.glass-player {
+  width: 100%;
+  padding: 20px;
+  border-radius: 30px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(145%);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.68),
+    0 0 40px rgba(185, 28, 28, 0.18),
+    inset 0 1px 0 var(--glass-highlight);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.glass-player.is-playing {
+  border-color: rgba(239, 68, 68, 0.32);
+  box-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.72),
+    0 0 54px rgba(220, 38, 38, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.glass-player__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.artwork-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.artwork-wrap__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.glass-player.is-playing .artwork-wrap__img {
+  transform: scale(1.05);
+}
+
+.track-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.track-meta__artist {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fca5a5;
+  margin-bottom: 3px;
+}
+
+.track-meta__title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-meta__desc {
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =========================================
+   4. AUDIO PROGRESS BAR
+   ========================================= */
+.progress-area {
+  margin-top: 16px;
+}
+
+.progress-bar {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.progress-bar__track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: visible;
+}
+
+.progress-bar__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #fb7185 100%);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.75);
+  transition: width 0.08s linear;
+}
+
+.progress-bar__thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: transform 0.18s ease, left 0.08s linear;
+}
+
+.progress-bar:hover .progress-bar__thumb,
+.progress-bar:active .progress-bar__thumb {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.progress-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* =========================================
+   5. PLAYER CONTROLS ROW
+   ========================================= */
+.player-controls {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.player-controls__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn--play {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #ffffff 0%, #ffe4e6 100%);
+  color: #140204;
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.icon-btn--play svg {
+  width: 18px;
+  height: 18px;
+}
+
+.icon-btn--play:hover {
+  background: #ffffff;
+  transform: scale(1.04);
+}
+
+.icon-btn--play .icon-pause,
+.icon-btn--play.is-playing .icon-play {
+  display: none;
+}
+
+.icon-btn--play.is-playing .icon-pause {
+  display: block;
+}
+
+.icon-btn .icon-muted,
+.icon-btn.is-muted .icon-vol {
+  display: none;
+}
+
+.icon-btn.is-muted .icon-muted {
+  display: block;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(8, 2, 3, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #ef4444;
+  transition: height 0.2s ease;
+}
+
+.eq-bars i:nth-child(2) {
+  height: 8px;
+}
+
+.eq-bars i:nth-child(3) {
+  height: 5px;
+}
+
+.glass-player.is-playing .eq-bars i {
+  animation: eqBounce 0.75s ease-in-out infinite alternate;
+}
+
+.glass-player.is-playing .eq-bars i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.glass-player.is-playing .eq-bars i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* =========================================
+   6. DOWNLOAD SECTION
+   ========================================= */
+.download-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.download-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 54px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e11d48 0%, #b91c1c 52%, #7f1d1d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 14px 32px rgba(185, 28, 28, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.download-btn__icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+.download-btn__shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 38px rgba(220, 38, 38, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.06);
+}
+
+.download-btn:hover .download-btn__shine {
+  left: 140%;
+}
+
+.download-btn:hover .download-btn__icon {
+  transform: translateY(2px);
+}
+
+.download-btn:active {
+  transform: scale(0.97);
+}
+
+.download-meta {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* =========================================
+   7. MINIMAL FOOTER
+   ========================================= */
+.site-footer {
+  width: 100%;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-link {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.social-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.social-link:hover {
+  color: #ffffff;
+  background: rgba(220, 38, 38, 0.28);
+  border-color: rgba(239, 68, 68, 0.45);
+  transform: translateY(-2px);
+}
+
+.copyright {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.44);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* =========================================
+   8. ANIMATIONS & RESPONSIVE SCALING
+   ========================================= */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eqBounce {
+  0% {
+    height: 3px;
+  }
+  100% {
+    height: 11px;
+  }
+}
+
+/* Compact phones (e.g. iPhone SE) */
+@media (max-height: 700px) {
+  .stage__spacer {
+    flex: 1 1 18%;
+    min-height: 68px;
+  }
+
+  .glass-player {
+    padding: 16px;
+    border-radius: 26px;
+  }
+
+  .artwork-wrap {
+    width: 68px;
+    height: 68px;
+  }
+
+  .player-wrapper {
+    gap: 14px;
+  }
+}
+
+/* Tablets and Desktop */
+@media (min-width: 768px) {
+  .backdrop__image {
+    object-position: center 14%;
+  }
+
+  .stage {
+    max-width: 480px;
+    padding-bottom: 28px;
+  }
+
+  .glass-player {
+    padding: 24px;
+  }
+
+  .artwork-wrap {
+    width: 88px;
+    height: 88px;
+  }
+
+  .track-meta__title {
+    font-size: 1.32rem;
+  }
+
+  .track-meta__desc {
+    font-size: 0.8rem;
+  }
+}
